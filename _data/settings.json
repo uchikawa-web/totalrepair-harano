@@ -1,0 +1,54 @@
+{
+  "site_name": "トータルリペア はらの",
+  "site_subtitle": "住まいの補修専門店",
+  "owner_name": "原野 慎也",
+  "owner_name_kana": "はらの しんや",
+
+  "catchcopy_main": "出張、",
+  "catchcopy_sub": "短時間で様々な",
+  "catchcopy_close": "住宅リペアに対応します！",
+  "catchcopy_lead": "フローリング・ドア・壁・外壁・サッシなど住まいのあらゆるキズや劣化を、迅速・丁寧に補修します。大手フランチャイズ「トータルリペア」加盟店として、全国基準の技術で対応いたします。",
+
+  "badge_label": "大手フランチャイズ加盟店",
+  "badge_sub": "全国基準の技術と品質",
+
+  "phone": "080-6219-6994",
+  "phone_link": "tel:080-6219-6994",
+  "email": "s.harano.2023@gmail.com",
+  "line_url": "",
+  "instagram_url": "",
+
+  "address": {
+    "zip": "818-0067",
+    "prefecture": "福岡県",
+    "city": "筑紫野市",
+    "street": "針摺東"
+  },
+  "address_full": "福岡県筑紫野市針摺東",
+  "service_area": "福岡県筑紫野市・福岡市・春日市・大野城市・太宰府市ほか福岡県内全域(出張対応・遠方は出張料金別途)",
+
+  "business_hours": {
+    "open": "9:00",
+    "close": "18:00",
+    "note": "出張対応・店舗なし",
+    "closed_days": "不定休"
+  },
+
+  "features": {
+    "feature_01_title": "出張対応",
+    "feature_01_sub": "ご自宅や現場まで\n迅速にお伺いします",
+    "feature_02_title": "豊富な対応範囲",
+    "feature_02_sub": "木部・家具・サッシ・タイルまで\n幅広く補修対応",
+    "feature_03_title": "短時間施工",
+    "feature_03_sub": "最短1時間〜半日で\nスピーディーに対応",
+    "feature_04_title": "丁寧な仕上がり",
+    "feature_04_sub": "優れた調色技術で\n目立たない自然な仕上がり"
+  },
+
+  "price": {
+    "small_scratch": "8,800",
+    "half_day": "22,000",
+    "full_day": "38,500"
+  },
+  "payment": "現金・各種クレジットカード対応"
+}

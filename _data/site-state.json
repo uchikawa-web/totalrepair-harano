@@ -1,0 +1,18 @@
+{
+  "_comment": "Liberta HP の状態を管理する単一の真実。Claude code がHP制作時に必ず生成する。Stripe Webhook 経由で自動更新される。手動で書き換えてはいけない。",
+  "_states": ["OFFER", "LIVE"],
+  "_state_descriptions": {
+    "OFFER": "営業送付済み・検討中。30日後にexpired.htmlへ自動リダイレクト。noindex有効。",
+    "LIVE": "決済成功・本番稼働中。noindex除去・リダイレクト無効。永続。"
+  },
+
+  "site_id": "totalrepair-harano",
+  "client_name": "トータルリペア はらの",
+  "state": "OFFER",
+  "email_sent_at": "YYYY-MM-DD",
+  "offer_days": 30,
+  "purchased_at": null,
+  "stripe_session_id": null,
+  "last_updated": "2026-05-08T00:00:00Z",
+  "version": 1
+}

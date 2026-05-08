@@ -1,0 +1,38 @@
+{
+  "_note": "全画像のパス管理。Decap CMS編集UIから差し替え可能。HTMLでdata-edit-src='キー名'(img用)・data-edit-bg='キー名'(背景用)で参照。事例(cases)はBefore/Afterの2枚を独立してアップロード可能。初期はplaceholder.svg('写真未登録')、お客様が実際の施工写真をアップロードすると自動で差し替わります。",
+
+  "hero_main": "/images/hero-main.jpg",
+  "hero_bg": "/images/hero-bg.jpg",
+
+  "owner_portrait": "/images/owner-portrait.jpg",
+  "owner_action_01": "/images/owner-action-01.jpg",
+  "owner_action_02": "/images/owner-action-02.jpg",
+  "owner_action_03": "/images/owner-action-03.jpg",
+
+  "service_wood": "/images/service-wood.jpg",
+  "service_sash": "/images/service-sash.jpg",
+
+  "case_floor_before":        "/images/placeholder.svg",
+  "case_floor_after":         "/images/placeholder.svg",
+  "case_door_before":         "/images/placeholder.svg",
+  "case_door_after":          "/images/placeholder.svg",
+  "case_pet_scratch_before":  "/images/placeholder.svg",
+  "case_pet_scratch_after":   "/images/placeholder.svg",
+  "case_furniture_before":    "/images/placeholder.svg",
+  "case_furniture_after":     "/images/placeholder.svg",
+  "case_kitchen_before":      "/images/placeholder.svg",
+  "case_kitchen_after":       "/images/placeholder.svg",
+  "case_door_hole_before":    "/images/placeholder.svg",
+  "case_door_hole_after":     "/images/placeholder.svg",
+  "case_exterior_before":     "/images/placeholder.svg",
+  "case_exterior_after":      "/images/placeholder.svg",
+  "case_siding_before":       "/images/placeholder.svg",
+  "case_siding_after":        "/images/placeholder.svg",
+
+  "reason_01": "/images/reason-01.jpg",
+  "reason_02": "/images/reason-02.jpg",
+  "reason_03": "/images/reason-03.jpg",
+
+  "cta_bg": "/images/cta-bg.jpg",
+  "og_image": "/images/og-image.jpg"
+}

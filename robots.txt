@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /_data/
+Disallow: /_email/
+Disallow: /expired/
+
+Sitemap: https://totalrepair-harano.netlify.app/sitemap.xml

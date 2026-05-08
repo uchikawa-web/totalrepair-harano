@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="ph-grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#faf6ee"/>
+      <path d="M 40 0 L 0 0 0 40" stroke="#ede4d2" stroke-width="0.6" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#ph-grid)"/>
+  <g transform="translate(400,260)" opacity="0.55">
+    <rect x="-58" y="-40" width="116" height="80" rx="10" fill="none" stroke="#b8a584" stroke-width="3"/>
+    <circle cx="0" cy="2" r="22" fill="none" stroke="#b8a584" stroke-width="3"/>
+    <circle cx="0" cy="2" r="10" fill="none" stroke="#b8a584" stroke-width="2.5"/>
+    <rect x="-30" y="-50" width="20" height="14" rx="2" fill="#b8a584"/>
+    <circle cx="38" cy="-26" r="3.5" fill="#b8a584"/>
+  </g>
+  <text x="400" y="380" text-anchor="middle" font-family="Noto Sans JP, Hiragino Sans, sans-serif" font-size="26" font-weight="600" fill="#a08c66" letter-spacing="6">写真未登録</text>
+  <text x="400" y="420" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#b8a584" letter-spacing="3">Photo not yet uploaded</text>
+</svg>

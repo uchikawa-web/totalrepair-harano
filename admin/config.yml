@@ -1,0 +1,192 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+locale: "ja"
+
+publish_mode: simple
+
+site_url: https://totalrepair-harano.netlify.app
+display_url: https://totalrepair-harano.netlify.app
+logo_url: https://totalrepair-harano.netlify.app/images/owner-portrait.svg
+
+collections:
+  - name: "settings"
+    label: "🏠 店舗の基本情報"
+    label_singular: "店舗の基本情報"
+    description: "屋号・代表者名・電話番号・住所・営業時間・対応エリアなどの基本情報を編集できます。変更したら必ず右上の「Publish」ボタンを押してください。"
+    files:
+      - file: "_data/settings.json"
+        label: "屋号・代表者情報"
+        name: "settings"
+        fields:
+          - { label: "屋号", name: "site_name", widget: "string", hint: "🏠 例: トータルリペア はらの ─ サイト全体で使われます" }
+          - { label: "サブタイトル(ロゴ下の小さい文字)", name: "site_subtitle", widget: "string", hint: "📍 例: 福岡県筑紫野市の住宅リペア" }
+          - { label: "代表者氏名", name: "owner_name", widget: "string", hint: "👷 例: 原野 慎也(姓と名の間にスペース)" }
+          - { label: "代表者氏名(ふりがな)", name: "owner_name_kana", widget: "string", hint: "ふりがなを平仮名で 例: はらの しんや" }
+          - { label: "キャッチコピー(1行目)", name: "catchcopy_main", widget: "string", hint: "ヒーロー大見出しの1行目。 例: そのキズ、" }
+          - { label: "キャッチコピー(2行目)", name: "catchcopy_sub", widget: "string", hint: "ヒーロー大見出しの2行目。 例: 張り替えずに、" }
+          - { label: "キャッチコピー(3行目・銅色で強調)", name: "catchcopy_close", widget: "string", hint: "ヒーロー大見出しの3行目。 例: 直せます。" }
+          - { label: "リード文(キャッチ下の説明文・3〜4行)", name: "catchcopy_lead", widget: "text", hint: "📝 屋号の特徴を120字以内で説明してください" }
+          - { label: "電話番号", name: "phone", widget: "string", hint: "📞 ハイフンつき 例: 080-6219-6994" }
+          - { label: "電話用リンク", name: "phone_link", widget: "string", hint: "🔗 「tel:」+ 電話番号 例: tel:080-6219-6994 ─ 通常は触らなくてOK" }
+          - { label: "メールアドレス", name: "email", widget: "string", hint: "✉️ 例: s.harano.2023@gmail.com" }
+          - { label: "LINE公式アカウントURL", name: "line_url", widget: "string", required: false, hint: "💬 LINE公式アカウントのURLがあれば入力。未入力の場合は電話発信に置き換わります" }
+          - label: "住所(分割入力)"
+            name: "address"
+            widget: "object"
+            hint: "📍 各項目を分けて入力してください。フッターやマップ用です。"
+            fields:
+              - { label: "郵便番号", name: "zip", widget: "string", hint: "ハイフンつき 例: 818-0067" }
+              - { label: "都道府県", name: "prefecture", widget: "string", hint: "例: 福岡県" }
+              - { label: "市区", name: "city", widget: "string", hint: "例: 筑紫野市" }
+              - { label: "番地・建物", name: "street", widget: "string", hint: "例: 針摺東" }
+          - { label: "住所(1行表記)", name: "address_full", widget: "string", hint: "📍 上の住所を1行にした形 例: 福岡県筑紫野市針摺東" }
+          - { label: "対応エリア", name: "service_area", widget: "text", hint: "🗺️ 例: 福岡県筑紫野市・福岡市・春日市・大野城市・太宰府市ほか福岡県内全域" }
+          - label: "営業時間"
+            name: "business_hours"
+            widget: "object"
+            hint: "⏰ 営業時間の各情報を入力"
+            fields:
+              - { label: "開始時刻", name: "open", widget: "string", hint: "例: 9:00" }
+              - { label: "終了時刻", name: "close", widget: "string", hint: "例: 18:00" }
+              - { label: "備考", name: "note", widget: "string", hint: "例: 出張対応・店舗なし" }
+              - { label: "定休日", name: "closed_days", widget: "string", hint: "例: 不定休" }
+          - { label: "🏅 ヒーロー右上のバッジ(上段)", name: "badge_label", widget: "string", hint: "例: 大手フランチャイズ加盟店" }
+          - { label: "🏅 ヒーロー右上のバッジ(下段)", name: "badge_sub", widget: "string", hint: "例: 全国基準の技術と品質" }
+          - label: "🌟 4つの特徴カード(出張対応など)"
+            name: "features"
+            widget: "object"
+            hint: "✨ ヒーロー直下の4カード。タイトルと2行説明文を編集"
+            fields:
+              - { label: "特徴1 タイトル", name: "feature_01_title", widget: "string", hint: "例: 出張対応" }
+              - { label: "特徴1 説明文(改行は \\n を使用)", name: "feature_01_sub", widget: "text", hint: "例: ご自宅や現場まで\\n迅速にお伺いします" }
+              - { label: "特徴2 タイトル", name: "feature_02_title", widget: "string", hint: "例: 豊富な対応範囲" }
+              - { label: "特徴2 説明文", name: "feature_02_sub", widget: "text", hint: "例: 木部・家具・サッシ・タイルまで\\n幅広く補修対応" }
+              - { label: "特徴3 タイトル", name: "feature_03_title", widget: "string", hint: "例: 短時間施工" }
+              - { label: "特徴3 説明文", name: "feature_03_sub", widget: "text", hint: "例: 最短1時間〜半日で\\nスピーディーに対応" }
+              - { label: "特徴4 タイトル", name: "feature_04_title", widget: "string", hint: "例: 丁寧な仕上がり" }
+              - { label: "特徴4 説明文", name: "feature_04_sub", widget: "text", hint: "例: 優れた調色技術で\\n目立たない自然な仕上がり" }
+          - label: "料金(代表的な3パターン)"
+            name: "price"
+            widget: "object"
+            hint: "💰 料金を変更したい時はすべて編集してください"
+            fields:
+              - { label: "小傷1個", name: "small_scratch", widget: "string", hint: "例: 8,800円〜" }
+              - { label: "半日作業", name: "half_day", widget: "string", hint: "例: 22,000円〜" }
+              - { label: "1日作業", name: "full_day", widget: "string", hint: "例: 38,500円〜" }
+          - { label: "支払い方法", name: "payment", widget: "string", hint: "💳 例: 現金・各種クレジットカード対応" }
+
+  - name: "photos"
+    label: "📷 写真の差し替え"
+    description: "サイト内のすべての写真を差し替えられます。各項目をクリック → 「Choose an image」で新しい画像をアップロード → Publish を押すと反映されます。"
+    files:
+      - file: "_data/photos.json"
+        label: "サイト内のすべての画像"
+        name: "photos"
+        fields:
+          - { label: "ヒーロー メイン画像(トップ右の大きい画像)", name: "hero_main", widget: "image", hint: "📐 推奨: 横長 1200x900px / 施工後の美しい室内・ナチュラルな写真" }
+          - { label: "ヒーロー背景画像(全画面背景)", name: "hero_bg", widget: "image", hint: "📐 推奨: 横長 1920x1280px / リビング+木製フローリングなど" }
+          - { label: "代表者ポートレート", name: "owner_portrait", widget: "image", hint: "📐 推奨: 縦長 600x800px / 代表紹介セクションのメイン" }
+          - { label: "代表者 シーン1: 施工中", name: "owner_action_01", widget: "image", required: false, hint: "📐 推奨: 縦長 600x800px" }
+          - { label: "代表者 シーン2: 道具", name: "owner_action_02", widget: "image", required: false, hint: "📐 推奨: 縦長 600x800px" }
+          - { label: "代表者 シーン3: 仕上げ", name: "owner_action_03", widget: "image", required: false, hint: "📐 推奨: 縦長 600x800px" }
+          - { label: "サービス画像 ウッドリペア", name: "service_wood", widget: "image", hint: "📐 推奨: 横長 1280x720px" }
+          - { label: "サービス画像 サッシリペア", name: "service_sash", widget: "image", hint: "📐 推奨: 横長 1280x720px" }
+          - { label: "事例1 フローリングへこみ Before", name: "case_floor_before",        widget: "image", hint: "📐 800x600px / 施工前" }
+          - { label: "事例1 フローリングへこみ After",  name: "case_floor_after",         widget: "image", hint: "📐 800x600px / 施工後" }
+          - { label: "事例2 建具・巾木へこみ Before",   name: "case_door_before",         widget: "image", hint: "📐 800x600px / 施工前" }
+          - { label: "事例2 建具・巾木へこみ After",    name: "case_door_after",          widget: "image", hint: "📐 800x600px / 施工後" }
+          - { label: "事例3 ペット引っかき傷 Before",   name: "case_pet_scratch_before",  widget: "image", hint: "📐 800x600px / 施工前" }
+          - { label: "事例3 ペット引っかき傷 After",    name: "case_pet_scratch_after",   widget: "image", hint: "📐 800x600px / 施工後" }
+          - { label: "事例4 フローリング割れ Before",   name: "case_furniture_before",    widget: "image", hint: "📐 800x600px / 施工前" }
+          - { label: "事例4 フローリング割れ After",    name: "case_furniture_after",     widget: "image", hint: "📐 800x600px / 施工後" }
+          - { label: "事例5 水まわりの傷 Before",       name: "case_kitchen_before",      widget: "image", hint: "📐 800x600px / 施工前" }
+          - { label: "事例5 水まわりの傷 After",        name: "case_kitchen_after",       widget: "image", hint: "📐 800x600px / 施工後" }
+          - { label: "事例6 ドア穴・えぐれ Before",     name: "case_door_hole_before",    widget: "image", hint: "📐 800x600px / 施工前" }
+          - { label: "事例6 ドア穴・えぐれ After",      name: "case_door_hole_after",     widget: "image", hint: "📐 800x600px / 施工後" }
+          - { label: "事例7 外壁補修 Before",           name: "case_exterior_before",     widget: "image", hint: "📐 800x600px / 施工前" }
+          - { label: "事例7 外壁補修 After",            name: "case_exterior_after",      widget: "image", hint: "📐 800x600px / 施工後" }
+          - { label: "事例8 サイディング Before",       name: "case_siding_before",       widget: "image", hint: "📐 800x600px / 施工前" }
+          - { label: "事例8 サイディング After",        name: "case_siding_after",        widget: "image", hint: "📐 800x600px / 施工後" }
+          - { label: "選ばれる理由1の画像", name: "reason_01", widget: "image", required: false, hint: "📐 推奨: 横長 800x600px" }
+          - { label: "選ばれる理由2の画像", name: "reason_02", widget: "image", required: false, hint: "📐 推奨: 横長 800x600px" }
+          - { label: "選ばれる理由3の画像", name: "reason_03", widget: "image", required: false, hint: "📐 推奨: 横長 800x600px" }
+          - { label: "CTAバナー背景画像", name: "cta_bg", widget: "image", required: false, hint: "📐 推奨: 横長 1920x1080px" }
+          - { label: "OGP共有用画像(SNSシェア時の表示)", name: "og_image", widget: "image", hint: "📲 推奨: 横長 1200x630px" }
+
+  - name: "services"
+    label: "🔧 サービス・料金"
+    description: "サービス内容と料金を編集できます。"
+    files:
+      - file: "_data/services.json"
+        label: "サービス・料金"
+        name: "services"
+        fields:
+          - label: "サービス(複数追加可)"
+            name: "services"
+            widget: "list"
+            hint: "「+ Add サービス」で新しいサービスを追加できます"
+            fields:
+              - { label: "ID(英数のみ・他と被らないように)", name: "id", widget: "string", hint: "例: wood-repair" }
+              - { label: "サービス名", name: "name", widget: "string", hint: "例: ウッドリペア" }
+              - { label: "サブタイトル", name: "subtitle", widget: "string", hint: "例: 建築木部・家具・プリント合板・タイルの補修" }
+              - { label: "リード文", name: "lead", widget: "text", hint: "サービスの一行紹介" }
+              - { label: "対応箇所(複数)", name: "targets", widget: "list", required: false, hint: "「+ Add」で追加 例: 床のキズ・凹み" }
+              - { label: "メリット(複数)", name: "merits", widget: "list", required: false, hint: "「+ Add」で追加 例: 張り替え・取り替え不要" }
+          - label: "料金表(複数追加可)"
+            name: "price_table"
+            widget: "list"
+            fields:
+              - { label: "ラベル", name: "label", widget: "string", hint: "例: 小傷1個からの見積もり" }
+              - { label: "料金", name: "price", widget: "string", hint: "例: 8,800円〜" }
+              - { label: "備考", name: "note", widget: "string", hint: "例: (税込)・ピンポイント1箇所から" }
+          - { label: "料金備考", name: "price_note", widget: "text", hint: "料金表の下に表示される注釈" }
+
+  - name: "voices"
+    label: "💬 お客様の声"
+    description: "お客様の声を追加・編集できます。新しい口コミをいただいたら、ここに追加することで信頼度が高まります。"
+    files:
+      - file: "_data/voices.json"
+        label: "お客様の声一覧"
+        name: "voices"
+        fields:
+          - label: "お客様の声(複数追加可)"
+            name: "voices"
+            widget: "list"
+            hint: "「+ Add お客様の声」で新規追加"
+            fields:
+              - { label: "コメント(口コミ本文)", name: "comment", widget: "text", hint: "💬 いただいた感想を記入" }
+              - { label: "年代・性別", name: "age", widget: "string", hint: "👤 例: 40代男性" }
+              - { label: "ご職業/施工内容", name: "occupation", widget: "string", required: false, hint: "💼 例: 個人邸様・床補修" }
+              - { label: "在住エリア", name: "area", widget: "string", required: false, hint: "📍 例: 福岡市南区" }
+
+  - name: "faq"
+    label: "❓ よくある質問"
+    description: "FAQの追加・編集ができます。お客様からよく聞かれる質問を増やしていくと、サイト訪問者の不安が減って成約率が上がります。"
+    files:
+      - file: "_data/faq.json"
+        label: "FAQ"
+        name: "faq"
+        fields:
+          - label: "FAQ(複数追加可)"
+            name: "faqs"
+            widget: "list"
+            hint: "「+ Add FAQ」で新規追加"
+            fields:
+              - { label: "質問", name: "q", widget: "string", hint: "❓ 例: 見積もりは無料ですか?" }
+              - { label: "回答", name: "a", widget: "text", hint: "✅ 質問に対する回答を丁寧に記入" }
+
+  - name: "news"
+    label: "📰 お知らせ(ブログ)"
+    description: "新しいお知らせ・施工事例・ブログ記事を投稿できます。「+ New お知らせ」ボタンで新規投稿。"
+    folder: "_posts/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "タイトル", name: "title", widget: "string", hint: "📰 お知らせのタイトル" }
+      - { label: "公開日", name: "date", widget: "datetime", hint: "📅 公開する日付を選択" }
+      - { label: "本文(マークダウン形式)", name: "body", widget: "markdown", hint: "📝 文章を入力。**太字** や - 箇条書き などのマークダウン記法が使えます" }
